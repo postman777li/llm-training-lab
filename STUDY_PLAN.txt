@@ -1,0 +1,342 @@
+一、阶段二整体规划
+Stage 2 · LLM Training & Fine-tuning
+30 天 · 7 个模块 · 2 个完整实战项目
+01
+Hugging Face 生态与 Transformers
+
+模型仓库、模型加载、配置、Tokenizer、推理
+
+Day 1–4
+02
+Datasets 与大模型数据处理
+
+数据集、清洗、预处理、Packing、训练样本构造
+
+Day 5–8
+03
+预训练与语言模型训练机制
+
+Causal LM、Next Token Prediction、Labels、Loss Mask
+
+Day 9–12
+04
+SFT 监督微调
+
+指令数据、Chat Template、TRL、SFTTrainer、训练评估
+
+Day 13–17
+05
+PEFT 与 LoRA
+
+参数高效微调、LoRA 原理、配置、训练、合并与保存
+
+Day 18–22
+06
+QLoRA 与显存优化
+
+量化、NF4、双重量化、分页优化器、QLoRA
+
+Day 23–26
+07
+综合实战与实验分析
+
+完整微调项目、模型对比、评估、部署与复现
+
+Day 27–30
+
+最终成果
+
+独立完成 LLM 微调
+
+从公开预训练模型出发，完成数据准备、SFT、LoRA/QLoRA 微调、模型评估及实验复现。
+二、模块一：Hugging Face 生态与 Transformers
+Day 1–4 · 4 天
+
+目标：从原生 PyTorch 训练转向使用 Hugging Face 加载和操作真实的大语言模型。
+
+阶段一我们自己构建模型，这一模块开始接触工业界已经训练好的模型。
+天数	学习主题	具体学习内容	当天代码
+Day 1	Hugging Face 生态与 Hub	Hugging Face 是什么、Hub 模型仓库、Model Card、模型文件结构、Config、Tokenizer、权重文件、模型下载与缓存、环境配置	hf_hub_basics.py：下载并查看一个公开模型仓库
+Day 2	Transformers 模型加载	Transformers 库、AutoConfig、AutoTokenizer、AutoModel、AutoModelForCausalLM、from_pretrained、模型配置与权重加载的区别	load_model.py：加载一个真实的开源语言模型
+Day 3	Tokenizer 与 Tokenizers	BPE、WordPiece、Unigram、Fast Tokenizer、词表、特殊 Token、encode、decode、token IDs、Tokenizer 与模型的对应关系	tokenizer_practice.py：完整实现文本编码与解码
+Day 4	大模型推理与生成	model.generate()、max_new_tokens、temperature、top_k、top_p、do_sample、repetition_penalty、EOS、KV Cache、chat template 初步认识	inference.py：使用开源模型完成文本生成
+
+
+这一模块有几个非常重要的知识点。
+
+1. 必须真正理解 Hugging Face 的模型仓库结构。
+
+例如一个模型仓库通常会包含：
+model/
+├── config.json
+├── generation_config.json
+├── model.safetensors
+├── tokenizer.json
+├── tokenizer_config.json
+├── special_tokens_map.json
+└── README.md
+你必须知道每个文件是干什么的，而不是只知道 from_pretrained() 能把模型加载出来。
+
+2. 必须理解 AutoModel 系列。
+
+例如：
+AutoModelAutoModelForCausalLMAutoModelForSequenceClassification
+它们之间有什么区别？为什么训练 GPT 类模型通常使用 AutoModelForCausalLM？
+
+3. 必须理解 Tokenizer。
+
+你之前已经学过 Tokenization，但这次要进一步理解真实模型使用的 Tokenizer，包括 BPE、词表、特殊 Token、Fast Tokenizer 等。
+
+参考官方文档：
+- Transformers Auto Classes
+- Chat Templates
+三、模块二：Datasets 与大模型数据处理
+Day 5–8 · 4 天
+
+目标：掌握真实大模型训练中的数据读取、清洗、处理与组织。
+
+阶段一我们学过 Dataset、DataLoader、Data Collator。
+
+这一模块不是重新学习一遍，而是进入 Hugging Face 的数据处理体系。
+天数	学习主题	具体学习内容	当天代码
+Day 5	Hugging Face Datasets	load_dataset、Dataset、DatasetDict、数据集加载、JSON、CSV、Parquet、Train/Validation Split	load_datasets.py：加载真实公开数据集
+Day 6	数据集预处理	map、filter、select、shuffle、remove_columns、batched、缓存机制、数据转换	dataset_processing.py：完成数据清洗与预处理
+Day 7	大模型数据质量	数据去重、脏数据过滤、异常样本、长度过滤、数据泄漏、训练集与验证集划分、数据质量分析	data_cleaning.py：构建一套数据清洗流程
+Day 8	大模型数据组织	Tokenization、Padding、Truncation、Attention Mask、Labels、Data Collator、Dynamic Padding、Sequence Packing	llm_data_pipeline.py：从原始数据构造模型训练 Batch
+
+
+这里特别补充几个你之前接触得不够深入的概念：
+- Dataset.map()： 对数据集中的样本批量执行转换。
+- Streaming： 不必将整个大型数据集下载到本地，可以流式读取。
+- Data Deduplication： 去重，避免大量重复训练样本。
+- Data Leakage： 训练集和验证集之间的信息泄漏。
+- Sequence Packing： 将多个较短样本组织到同一个训练序列中，提高计算利用率。
+尤其是 Sequence Packing，后面训练大模型时非常重要。
+
+参考：Hugging Face Datasets 官方文档。
+四、模块三：预训练与语言模型训练机制
+Day 9–12 · 4 天
+
+这是一个非常重要的模块。
+
+你虽然已经手写过 Mini-GPT，也学习过 PyTorch 训练循环，但还需要真正理解：
+
+一个 GPT 类模型拿到海量文本后，到底是怎么进行预训练的？
+天数	学习主题	具体学习内容	当天代码
+Day 9	Language Modeling	Language Modeling、Causal LM、Masked LM、Next Token Prediction、Autoregressive、预训练目标	language_modeling.py：构造 Next Token Prediction 训练样本
+Day 10	Causal LM Loss	Input IDs、Labels、Logits、Causal Mask、Shifted Labels、Cross Entropy、Ignore Index=-100	causal_lm_loss.py：手动实现并验证语言模型 Loss
+Day 11	预训练数据管线	大规模文本数据组织、Chunking、Sequence Packing、训练样本拼接、Attention Mask、边界处理	pretraining_data.py：构建完整的预训练数据处理流程
+Day 12	Hugging Face 预训练实验	AutoModelForCausalLM、Trainer、TrainingArguments、训练日志、验证 Loss、Perplexity、模型保存	continued_pretraining.py：使用公开小模型和小型文本数据完成持续预训练实验
+
+
+这里有一个概念必须分清：
+
+预训练（Pre-training）和持续预训练（Continued Pre-training）不是一回事。
+- 预训练：从随机初始化的模型出发，使用海量文本学习语言规律。
+- 持续预训练：在已经预训练好的模型基础上，继续使用特定领域的文本训练。
+由于真正从零预训练大模型需要大量数据和算力，我们在这一阶段不会尝试从零训练一个大模型，而是：
+1. 理解从零预训练的完整机制。
+2. 使用小型模型和小型语料实践训练流程。
+3. 完成一次持续预训练实验。
+这能让你真正理解大模型预训练，而不需要承担不现实的算力成本。
+
+特别要注意 Day 10。
+
+例如：
+Input:
+我 喜欢 学习 人工智能
+
+Labels:
+喜欢 学习 人工智能 EOS
+实际的因果语言模型训练中，Logits 与 Labels 存在位置对齐关系，模型通过前面的 Token 预测下一个 Token。
+
+这个机制一定要结合代码和张量 Shape 理解，而不是只记住 Next Token Prediction 这个名词。
+五、模块四：SFT 监督微调
+Day 13–17 · 5 天
+
+这是整个阶段的核心模块之一。
+
+目标：掌握如何把一个预训练模型变成一个能够遵循人类指令的模型。
+
+预训练模型学到的是语言规律，而 SFT（Supervised Fine-Tuning）通过指令与回答数据，让模型学习如何按照指令完成任务。
+天数	学习主题	具体学习内容	当天代码
+Day 13	SFT 基础原理	SFT 定义、Pre-training 与 SFT 区别、指令微调、Instruction、Input、Output、Prompt-Completion 数据格式	sft_data_basics.py：构造指令微调数据集
+Day 14	Chat Template	Messages、System/User/Assistant、角色标记、特殊 Token、apply_chat_template、add_generation_prompt	chat_template.py：将对话数据转换为模型输入
+Day 15	SFT 数据与 Loss Mask	Assistant-only Loss、Completion-only Loss、Labels Masking、Padding Mask、-100、不同 Token 是否参与 Loss	sft_collator.py：实现并观察 SFT 标签掩码
+Day 16	TRL 与 SFTTrainer	TRL 库、SFTTrainer、SFTConfig、TrainingArguments、数据输入、训练参数、Trainer 与原生 PyTorch 训练循环的关系	sft_trainer.py：使用 SFTTrainer 完成模型微调
+Day 17	完整 SFT 实验	数据集准备、模型加载、训练、验证、Loss 曲线、生成效果、模型保存、微调前后对比	sft_experiment.py：完成一次完整的 SFT 实验
+
+
+这里有三个特别重要的内容。
+
+1. Chat Template
+
+大模型聊天并不是直接把：
+用户：你好
+助手：你好，有什么可以帮助你？
+这样的普通文本输入模型。
+
+而是要按照模型规定的对话模板转换成特殊 Token 序列。
+
+不同模型的 Chat Template 可能不同，不能随意混用。
+
+Hugging Face+1
+
+2. Loss Masking
+
+这个是必须重点掌握的。
+
+例如：
+User: 你叫什么名字？
+Assistant: 我叫小明。
+在 Assistant-only Loss 的训练方式下：
+- User 部分不计算 Loss。
+- Assistant 部分计算 Loss。
+要理解 Labels 是如何通过 -100 实现忽略的，以及它与 Attention Mask 有什么区别。
+
+3. TRL
+
+TRL 是 Hugging Face 生态中非常重要的训练工具库。
+
+它提供了 SFTTrainer 等训练工具，可以帮助我们完成监督微调。
+
+Hugging Face+1
+
+官方文档：TRL SFTTrainer。
+
+这里不能只学会：
+trainer.train()
+还要理解 Trainer 帮我们封装了哪些训练流程，以及哪些地方仍然可以自定义。
+六、模块五：PEFT 与 LoRA
+Day 18–22 · 5 天
+
+这是阶段二另一个核心模块。
+
+目标：真正理解为什么大模型微调不一定需要更新全部模型参数，以及 LoRA 是如何工作的。
+天数	学习主题	具体学习内容	当天代码
+Day 18	PEFT 参数高效微调	Full Fine-tuning、PEFT、Adapter、Prefix Tuning、Prompt Tuning、LoRA 在 PEFT 中的位置、显存与参数量对比	peft_basics.py：比较全参数微调与参数高效微调
+Day 19	LoRA 数学原理	原始权重矩阵 W、低秩分解、矩阵 A/B、Rank、ΔW、冻结原始权重、可训练参数量	lora_math.py：手动实现一个简化版 LoRA Linear
+Day 20	LoRA 参数配置	LoraConfig、r、lora_alpha、lora_dropout、target_modules、bias、modules_to_save、fan_in_fan_out	lora_config.py：给真实 Transformer 模型注入 LoRA
+Day 21	LoRA 训练	get_peft_model、可训练参数统计、训练流程、SFTTrainer 与 PEFT 配合、显存占用	lora_training.py：使用 LoRA 完成一次真实微调
+Day 22	LoRA 模型管理	Adapter 保存、加载、切换、merge_and_unload、模型合并、独立 Adapter 推理、模型发布	lora_inference.py：保存 Adapter 并完成独立推理
+
+
+这里要把 LoRA 的核心数学原理真正搞懂。
+
+假设原始权重矩阵：
+
+\[ W\in \mathbb{R}^{d\times k} \]
+
+LoRA 不直接训练整个 \(W\)，而是通过两个低秩矩阵构建权重增量：
+
+\[ \Delta W=BA \]
+
+其中：
+
+\[ A\in\mathbb{R}^{r\times k} \]
+
+\[ B\in\mathbb{R}^{d\times r} \]
+
+因此：
+
+\[ W'=W+\frac{\alpha}{r}BA \]
+
+其中 \(r\) 通常远小于 \(d,k\)。
+
+你要理解：
+- 为什么两个小矩阵能够表示权重变化？
+- 为什么可以冻结原始模型参数？
+- Rank 越大意味着什么？
+- Alpha 和 Rank 有什么关系？
+- LoRA 通常注入 Attention 的哪些线性层？
+- 为什么 LoRA 能减少训练显存？
+参考：Hugging Face LoRA 原理、PEFT 官方文档。
+七、模块六：QLoRA 与显存优化
+Day 23–26 · 4 天
+
+目标：掌握如何在有限 GPU 显存下微调更大的模型。
+
+LoRA 已经减少了可训练参数，但模型原本的权重仍然需要占用显存。
+
+QLoRA 则进一步通过量化模型权重来减少显存占用。
+天数	学习主题	具体学习内容	当天代码
+Day 23	模型量化基础	FP32、FP16、BF16、INT8、INT4、量化原理、量化误差、权重存储与计算精度的区别	quantization_basics.py：比较不同精度下的模型存储需求
+Day 24	BitsAndBytes	BitsAndBytesConfig、8-bit、4-bit、NF4、FP4、Double Quantization、Compute Dtype	bitsandbytes.py：使用 4-bit 方式加载模型
+Day 25	QLoRA 原理	QLoRA、NF4、Double Quantization、Paged Optimizers、冻结量化模型、LoRA Adapter、显存构成	qlora_basics.py：构建 QLoRA 模型并检查可训练参数
+Day 26	QLoRA 实战	prepare_model_for_kbit_training、Gradient Checkpointing、PEFT、SFTTrainer、显存优化、训练稳定性	qlora_training.py：完成一次 QLoRA 微调
+
+
+QLoRA 的核心思路可以概括为：
+
+预训练模型权重
+
+原始模型参数
+
+4-bit 量化
+
+减少基础模型权重占用的显存
+
+注入 LoRA Adapter
+
+训练少量额外参数，基础权重保持冻结
+
+完成 QLoRA 微调
+
+获得适应特定任务的模型 Adapter
+
+还要特别理解：
+- 4-bit 量化不代表所有计算都在 4-bit 下进行。
+- 模型权重的存储精度和矩阵计算精度不是一回事。
+- QLoRA 不等于简单的 4-bit 模型加载。
+- Paged Optimizers 和 Gradient Checkpointing 分别解决什么问题。
+参考：Transformers Quantization 官方文档。
+八、模块七：综合实战与实验分析
+Day 27–30 · 4 天
+
+这是整个阶段的最终考核。
+
+前面 26 天学习的是知识和技术，现在要把它们串联起来，独立完成一个真实的大模型微调项目。
+
+我建议选择一个中文指令微调任务，使用一个规模适合实际硬件的小型开源模型。
+天数	学习主题	具体学习内容	当天代码
+Day 27	微调项目准备	确定任务、选择基础模型、选择数据集、数据清洗、训练集与验证集划分、实验配置、Baseline 测试	project_setup.py：完成项目准备和基线测试
+Day 28	完整 LoRA / QLoRA 训练	模型加载、Tokenizer、数据处理、Chat Template、LoRA/QLoRA、SFTTrainer、训练与保存	train.py：独立完成完整微调
+Day 29	微调效果评估	微调前后对比、Validation Loss、Perplexity、生成质量、任务指标、错误案例分析、不同配置对比	evaluate.py：建立模型评估流程
+Day 30	项目整理与复现	模型保存、Adapter 管理、推理测试、训练配置、实验日志、README、环境依赖、实验复现	full_llm_finetuning/：整理完整可复现项目
+
+
+最终项目结构大致如下：
+full_llm_finetuning/
+│
+├── configs/
+│   └── train_config.yaml
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── src/
+│   ├── load_model.py
+│   ├── prepare_data.py
+│   ├── data_collator.py
+│   ├── train.py
+│   ├── evaluate.py
+│   └── inference.py
+│
+├── checkpoints/
+│
+├── logs/
+│
+├── requirements.txt
+│
+└── README.md
+最终你要能回答：
+1. 为什么选择这个基础模型？
+2. 数据集是如何处理的？
+3. 为什么选择 SFT？
+4. 为什么选择 LoRA 或 QLoRA？
+5. LoRA 的参数是如何配置的？
+6. 训练过程中 Loss 如何变化？
+7. 微调后模型究竟有没有变好？
+8. 如何保存、加载和复现训练结果？
+这才算真正完成了一次大模型微调实验。

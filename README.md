@@ -1,0 +1,75 @@
+# LLM Training Lab
+
+阶段二：LLM Training & Fine-tuning。共 **30 天、7 个模块、2 个完整实战项目**。
+
+当前已整理 Day 1–4 概念与代码；Day 5–30 为待学习占位，不表示已完成实验。项目一为 Day 17 完整 SFT 实验，项目二为 Day 27–30 综合微调项目。
+
+## 模块导航
+
+| 模块 | 天数 | 内容 |
+| --- | --- | --- |
+| 01 | Day 1–4 | [Hugging Face 生态与 Transformers](module01_huggingface/README.md) |
+| 02 | Day 5–8 | [Datasets 与大模型数据处理](module02_datasets/README.md) |
+| 03 | Day 9–12 | [预训练与语言模型训练机制](module03_pretraining/README.md) |
+| 04 | Day 13–17 | [SFT 监督微调](module04_sft/README.md) |
+| 05 | Day 18–22 | [PEFT 与 LoRA](module05_peft_lora/README.md) |
+| 06 | Day 23–26 | [QLoRA 与显存优化](module06_qlora/README.md) |
+| 07 | Day 27–30 | [综合实战与实验分析](module07_projects/README.md) |
+
+## 每日导航
+
+| Day | 主题 | 概念笔记 | 状态 |
+| --- | --- | --- | --- |
+| 1 | Hugging Face 生态与 Hub | [Day 1](module01_huggingface/day01_concepts.md) | 已整理 |
+| 2 | Transformers 模型加载 | [Day 2](module01_huggingface/day02_concepts.md) | 已整理 |
+| 3 | Tokenizer 与 Tokenizers | [Day 3](module01_huggingface/day03_concepts.md) | 已整理 |
+| 4 | 大模型推理与生成 | [Day 4](module01_huggingface/day04_concepts.md) | 已整理 |
+| 5 | Hugging Face Datasets | [Day 5](module02_datasets/day05_concepts.md) | 待学习 |
+| 6 | 数据集预处理 | [Day 6](module02_datasets/day06_concepts.md) | 待学习 |
+| 7 | 大模型数据质量 | [Day 7](module02_datasets/day07_concepts.md) | 待学习 |
+| 8 | 大模型数据组织 | [Day 8](module02_datasets/day08_concepts.md) | 待学习 |
+| 9 | Language Modeling | [Day 9](module03_pretraining/day09_concepts.md) | 待学习 |
+| 10 | Causal LM Loss | [Day 10](module03_pretraining/day10_concepts.md) | 待学习 |
+| 11 | 预训练数据管线 | [Day 11](module03_pretraining/day11_concepts.md) | 待学习 |
+| 12 | Hugging Face 预训练实验 | [Day 12](module03_pretraining/day12_concepts.md) | 待学习 |
+| 13 | SFT 基础原理 | [Day 13](module04_sft/day13_concepts.md) | 待学习 |
+| 14 | Chat Template | [Day 14](module04_sft/day14_concepts.md) | 待学习 |
+| 15 | SFT 数据与 Loss Mask | [Day 15](module04_sft/day15_concepts.md) | 待学习 |
+| 16 | TRL 与 SFTTrainer | [Day 16](module04_sft/day16_concepts.md) | 待学习 |
+| 17 | 完整 SFT 实验 | [Day 17](module04_sft/day17_concepts.md) | 待学习 |
+| 18 | PEFT 参数高效微调 | [Day 18](module05_peft_lora/day18_concepts.md) | 待学习 |
+| 19 | LoRA 数学原理 | [Day 19](module05_peft_lora/day19_concepts.md) | 待学习 |
+| 20 | LoRA 参数配置 | [Day 20](module05_peft_lora/day20_concepts.md) | 待学习 |
+| 21 | LoRA 训练 | [Day 21](module05_peft_lora/day21_concepts.md) | 待学习 |
+| 22 | LoRA 模型管理 | [Day 22](module05_peft_lora/day22_concepts.md) | 待学习 |
+| 23 | 模型量化基础 | [Day 23](module06_qlora/day23_concepts.md) | 待学习 |
+| 24 | BitsAndBytes | [Day 24](module06_qlora/day24_concepts.md) | 待学习 |
+| 25 | QLoRA 原理 | [Day 25](module06_qlora/day25_concepts.md) | 待学习 |
+| 26 | QLoRA 实战 | [Day 26](module06_qlora/day26_concepts.md) | 待学习 |
+| 27 | 微调项目准备 | [Day 27](module07_projects/day27_concepts.md) | 待学习 |
+| 28 | 完整 LoRA / QLoRA 训练 | [Day 28](module07_projects/day28_concepts.md) | 待学习 |
+| 29 | 微调效果评估 | [Day 29](module07_projects/day29_concepts.md) | 待学习 |
+| 30 | 项目整理与复现 | [Day 30](module07_projects/day30_concepts.md) | 待学习 |
+
+## 运行模块一
+
+使用当前项目的 Python 环境：
+
+```powershell
+pip install -r requirements.txt
+python module01_huggingface/hf_hub_basics.py
+python module01_huggingface/load_model.py
+python module01_huggingface/tokenizer_practice.py
+python module01_huggingface/inference.py
+```
+
+Day 1 联网下载模型，Day 2–4 从本地缓存加载；缓存设置为 `E:\huggingface`。这些路径可按实际电脑修改。依赖暂未锁定版本，后续训练模块随课程补充依赖与复现配置。
+
+## 笔记来源与更新方式
+
+Day 3–4 保存了所引用聊天中可读取的完整讲解、代码示例及追问，并纠正 Qwen 模板与词表维度的易混表述。Day 1–2 按整体规划和本地代码整理，Day 2 加入聊天中的 from_config 追问；未声称恢复了不可读取的原始课程全文。
+
+每次学习后更新当天概念文件、追问、当天代码与运行观察，同时更新本页和模块页的状态。共享数据处理与训练流程在后续项目中逐步整合。未学习代码只有占位说明，不含虚构运行结果。
+
+两个项目的保存与评估说明分别见 [SFT 实验](module04_sft/sft_experiment.py) 和 [综合项目](module07_projects/full_llm_finetuning/README.md)。完整原始学习规划见 [STUDY_PLAN.txt](STUDY_PLAN.txt)。
+

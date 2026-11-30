@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Secrets
+.env
+
+# Model files and cache
+.cache/
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Training outputs
+data/
+checkpoints/
+logs/
+outputs/
