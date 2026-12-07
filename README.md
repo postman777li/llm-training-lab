@@ -2,7 +2,7 @@
 
 阶段二：LLM Training & Fine-tuning。共 **30 天、7 个模块、2 个完整实战项目**。
 
-当前已整理 Day 1–8 概念与代码；Day 9–30 为待学习占位，不表示已完成实验。项目一为 Day 17 完整 SFT 实验，项目二为 Day 27–30 综合微调项目。
+当前已整理 Day 1–12 概念与代码；Day 13–30 为待学习占位，不表示已完成实验。项目一为 Day 17 完整 SFT 实验，项目二为 Day 27–30 综合微调项目。
 
 ## 模块导航
 
@@ -28,10 +28,10 @@
 | 6 | 数据集预处理 | [Day 6](module02_datasets/day06_concepts.md) | 已整理 |
 | 7 | 大模型数据质量 | [Day 7](module02_datasets/day07_concepts.md) | 已整理 |
 | 8 | 大模型数据组织 | [Day 8](module02_datasets/day08_concepts.md) | 已整理 |
-| 9 | Language Modeling | [Day 9](module03_pretraining/day09_concepts.md) | 待学习 |
-| 10 | Causal LM Loss | [Day 10](module03_pretraining/day10_concepts.md) | 待学习 |
-| 11 | 预训练数据管线 | [Day 11](module03_pretraining/day11_concepts.md) | 待学习 |
-| 12 | Hugging Face 预训练实验 | [Day 12](module03_pretraining/day12_concepts.md) | 待学习 |
+| 9 | Language Modeling | [Day 9](module03_pretraining/day09_concepts.md) | 已整理 |
+| 10 | Causal LM Loss | [Day 10](module03_pretraining/day10_concepts.md) | 已整理 |
+| 11 | 预训练数据管线 | [Day 11](module03_pretraining/day11_concepts.md) | 已整理 |
+| 12 | Hugging Face 预训练实验 | [Day 12](module03_pretraining/day12_concepts.md) | 已整理 |
 | 13 | SFT 基础原理 | [Day 13](module04_sft/day13_concepts.md) | 待学习 |
 | 14 | Chat Template | [Day 14](module04_sft/day14_concepts.md) | 待学习 |
 | 15 | SFT 数据与 Loss Mask | [Day 15](module04_sft/day15_concepts.md) | 待学习 |
@@ -79,3 +79,7 @@ Day 3–4 保存了所引用聊天中可读取的完整讲解、代码示例及�
 概念 Markdown、模块导航和数据流文档保存在 GitHub。本地工作区使用 Git sparse-checkout 排除所有 .md 文件，保留 Python 代码及必要配置；后续更新文档后继续维持这一约定。
 
 模块二已同步 Day 5–8 本地代码、[数据流说明](module02_datasets/data_flow.md)和[工程实践说明](module02_datasets/engineering_notes.md)。Day 5–7 依据现有代码整理并加入可读取追问；Day 8 保存接口可读取的讲解，补充实际实现边界。未把教学实现标记为生产级，也未虚构运行结果。
+
+## 模块三学习主线
+
+Day 9 看模型预测什么；Day 10 验证 Loss 怎么算；Day 11 准备并保存数据；Day 12 加载数据完成参数更新、评估与保存。每天概念页均先写当天任务、核心、输入、处理、产出及是否更新参数，再展开原理、API 与课堂例子。详见 [模块三总览](module03_pretraining/README.md)。已整理课程和代码，不表示本次同步已重新完成训练。
