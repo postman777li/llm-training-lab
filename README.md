@@ -2,7 +2,7 @@
 
 阶段二：LLM Training & Fine-tuning。共 **30 天、7 个模块、2 个完整实战项目**。
 
-当前已整理 Day 1–12 概念与代码；Day 13–30 为待学习占位，不表示已完成实验。项目一为 Day 17 完整 SFT 实验，项目二为 Day 27–30 综合微调项目。
+已整理 Day 1–17 的概念与代码。Day 18–30 为待学习占位。项目一为 Day 17 完整 SFT 实验，项目二为 Day 27–30 综合微调项目。
 
 ## 模块导航
 
@@ -32,11 +32,11 @@
 | 10 | Causal LM Loss | [Day 10](module03_pretraining/day10_concepts.md) | 已整理 |
 | 11 | 预训练数据管线 | [Day 11](module03_pretraining/day11_concepts.md) | 已整理 |
 | 12 | Hugging Face 预训练实验 | [Day 12](module03_pretraining/day12_concepts.md) | 已整理 |
-| 13 | SFT 基础原理 | [Day 13](module04_sft/day13_concepts.md) | 待学习 |
-| 14 | Chat Template | [Day 14](module04_sft/day14_concepts.md) | 待学习 |
-| 15 | SFT 数据与 Loss Mask | [Day 15](module04_sft/day15_concepts.md) | 待学习 |
-| 16 | TRL 与 SFTTrainer | [Day 16](module04_sft/day16_concepts.md) | 待学习 |
-| 17 | 完整 SFT 实验 | [Day 17](module04_sft/day17_concepts.md) | 待学习 |
+| 13 | SFT 基础原理 | [Day 13](module04_sft/day13_concepts.md) | 已整理 |
+| 14 | Chat Template | [Day 14](module04_sft/day14_concepts.md) | 已整理 |
+| 15 | SFT 数据与 Loss Mask | [Day 15](module04_sft/day15_concepts.md) | 已整理 |
+| 16 | TRL 与 SFTTrainer | [Day 16](module04_sft/day16_concepts.md) | 已整理 |
+| 17 | 完整 SFT 实验 | [Day 17](module04_sft/day17_concepts.md) | 已整理 |
 | 18 | PEFT 参数高效微调 | [Day 18](module05_peft_lora/day18_concepts.md) | 待学习 |
 | 19 | LoRA 数学原理 | [Day 19](module05_peft_lora/day19_concepts.md) | 待学习 |
 | 20 | LoRA 参数配置 | [Day 20](module05_peft_lora/day20_concepts.md) | 待学习 |
@@ -83,3 +83,7 @@ Day 3–4 保存了所引用聊天中可读取的完整讲解、代码示例及�
 ## 模块三学习主线
 
 Day 9 看模型预测什么；Day 10 验证 Loss 怎么算；Day 11 准备并保存数据；Day 12 加载数据完成参数更新、评估与保存。每天概念页均先写当天任务、核心、输入、处理、产出及是否更新参数，再展开原理、API 与课堂例子。详见 [模块三总览](module03_pretraining/README.md)。已整理课程和代码，不表示本次同步已重新完成训练。
+
+## 模块四学习主线
+
+Day 13 统一指令数据，Day 14 使用对话模板并定位回答，Day 15 构造 Loss Mask，Day 16 执行 SFT，Day 17 对比微调前后的模型。五天的任务、核心和产物见 [模块四总览](module04_sft/README.md)。
