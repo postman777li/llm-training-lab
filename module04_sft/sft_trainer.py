@@ -38,7 +38,7 @@ def load_model(tokenizer):
 # 2. 构建训练配置
 # ============================================
 
-def build_sft_config():
+def build_sft_config(*, output_dir=OUTPUT_DIR, learning_rate=2e-5):
 
     use_cuda = torch.cuda.is_available()
 
@@ -47,7 +47,7 @@ def build_sft_config():
     )
 
     return SFTConfig(
-        output_dir=str(OUTPUT_DIR),
+        output_dir=str(output_dir),
 
         # 训练规模
         max_steps=20,
@@ -57,7 +57,7 @@ def build_sft_config():
 
         # 优化器与学习率
         optim="adamw_torch",
-        learning_rate=2e-5,
+        learning_rate=learning_rate,
         weight_decay=0.01,
         warmup_steps=2,
         lr_scheduler_type="cosine",

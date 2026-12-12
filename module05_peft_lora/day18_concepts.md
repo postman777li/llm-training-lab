@@ -1,20 +1,25 @@
 # Day 18 PEFT 参数高效微调
 
-状态：待学习。此文件仅按阶段规划占位，尚未加入课程概念。
+## 今天在干什么
 
-## 计划学习内容
+加载缓存的 Qwen，分别统计全参数微调和注入 LoRA 后的参数量与估算内存。
 
-Full Fine-tuning、PEFT、Adapter、Prefix Tuning、Prompt Tuning、LoRA 在 PEFT 中的位置、显存与参数量对比
+## 今天的核心
 
-## 计划代码
+PEFT 冻结大部分预训练参数，通过少量可训练参数适配任务。SFT 描述训练目标，PEFT 描述参数更新方式，LoRA 是一种 PEFT 方法。
 
-[peft_basics.py](peft_basics.py)：比较全参数微调与参数高效微调
+## 输入与产出
 
-## 课程笔记与追问
+| 输入 | 产出 | 更新参数 |
+| --- | --- | --- |
+| 原始 Qwen2.5-0.5B-Instruct 权重。 | 全量、冻结、可训练参数数目，以及 FP32 + AdamW 的参数相关开销估算。 | 否 |
 
-待当天学习后补充。
+## 对照代码理解
 
-## 运行结果与复盘
+`report_parameters` 通过 `p.numel()` 统计元素个数，使用 `p.requires_grad` 判断参数是否参与求导。先对同一模型做全参数对照，再用 `get_peft_model` 注入 LoRA，避免重复加载巨大模型。注入会修改目标层，注入之后不能再把原引用当作干净的基线。
 
-待完成实验后填写。
+总参数数为 $P$、可训练数为 $P_t$ 时，脚本近似估算权重 $4P$ 字节、梯度 $4P_t$ 字节和 AdamW 一阶／二阶状态 $8P_t$ 字节。模型权重仍需加载，激活和工作区等没有计入。因此输出是参数相关开销的估算，实际峰值在 Day 21 测量。
 
+PEFT 还包括插入小模块的 Adapter、学习连续输入嵌入的 Prompt Tuning，以及为注意力引入可训练前缀的 Prefix Tuning。这里用 LoRA 调整 Q、V 投影的有效权重。安装依赖时，`python -m pip install -r requirements.txt` 要使用实际运行脚本的 Python 环境。聊天中的 `No module named 'peft'` 就是该环境缺少依赖。
+
+对应实现见 [peft_basics.py](peft_basics.py)。

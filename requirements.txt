@@ -5,3 +5,4 @@ safetensors
 datasets
 accelerate
 trl
+peft

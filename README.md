@@ -2,7 +2,7 @@
 
 阶段二：LLM Training & Fine-tuning。共 **30 天、7 个模块、2 个完整实战项目**。
 
-已整理 Day 1–17 的概念与代码。Day 18–30 为待学习占位。项目一为 Day 17 完整 SFT 实验，项目二为 Day 27–30 综合微调项目。
+已整理 Day 1–22 的概念与代码。Day 23–30 为待学习占位。项目一为 Day 17 完整 SFT 实验，项目二为 Day 27–30 综合微调项目。
 
 ## 模块导航
 
@@ -37,11 +37,11 @@
 | 15 | SFT 数据与 Loss Mask | [Day 15](module04_sft/day15_concepts.md) | 已整理 |
 | 16 | TRL 与 SFTTrainer | [Day 16](module04_sft/day16_concepts.md) | 已整理 |
 | 17 | 完整 SFT 实验 | [Day 17](module04_sft/day17_concepts.md) | 已整理 |
-| 18 | PEFT 参数高效微调 | [Day 18](module05_peft_lora/day18_concepts.md) | 待学习 |
-| 19 | LoRA 数学原理 | [Day 19](module05_peft_lora/day19_concepts.md) | 待学习 |
-| 20 | LoRA 参数配置 | [Day 20](module05_peft_lora/day20_concepts.md) | 待学习 |
-| 21 | LoRA 训练 | [Day 21](module05_peft_lora/day21_concepts.md) | 待学习 |
-| 22 | LoRA 模型管理 | [Day 22](module05_peft_lora/day22_concepts.md) | 待学习 |
+| 18 | PEFT 参数高效微调 | [Day 18](module05_peft_lora/day18_concepts.md) | 已整理 |
+| 19 | LoRA 数学原理 | [Day 19](module05_peft_lora/day19_concepts.md) | 已整理 |
+| 20 | LoRA 参数配置 | [Day 20](module05_peft_lora/day20_concepts.md) | 已整理 |
+| 21 | LoRA 训练 | [Day 21](module05_peft_lora/day21_concepts.md) | 已整理 |
+| 22 | LoRA 模型管理 | [Day 22](module05_peft_lora/day22_concepts.md) | 已整理 |
 | 23 | 模型量化基础 | [Day 23](module06_qlora/day23_concepts.md) | 待学习 |
 | 24 | BitsAndBytes | [Day 24](module06_qlora/day24_concepts.md) | 待学习 |
 | 25 | QLoRA 原理 | [Day 25](module06_qlora/day25_concepts.md) | 待学习 |
@@ -87,3 +87,7 @@ Day 9 看模型预测什么；Day 10 验证 Loss 怎么算；Day 11 准备并保
 ## 模块四学习主线
 
 Day 13 统一指令数据，Day 14 使用对话模板并定位回答，Day 15 构造 Loss Mask，Day 16 执行 SFT，Day 17 对比微调前后的模型。五天的任务、核心和产物见 [模块四总览](module04_sft/README.md)。
+
+## 模块五学习主线
+
+Day 18 比较训练开销，Day 19 手写低秩层，Day 20 将 LoRA 注入 Qwen，Day 21 复用 SFT 流程训练 Adapter，Day 22 加载、比较并合并模型。详见 [模块五总览](module05_peft_lora/README.md)。
